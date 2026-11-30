@@ -11,7 +11,7 @@ import com.intellij.openapi.vfs.VirtualFile
 import java.io.File
 
 /**
- * Serves ACP `fs/*` requests through the IDE so the agent sees unsaved editor
+ * Serves ACP file-system requests (read/write text file) through the IDE so the agent sees unsaved editor
  * buffers, and its edits land in the editor (undoable) instead of bypassing it.
  */
 class IdeFileAccess(private val project: Project) {
