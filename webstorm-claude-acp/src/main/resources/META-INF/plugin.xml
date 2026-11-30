@@ -1,0 +1,29 @@
+<idea-plugin>
+    <id>dev.claudeacp.webstorm</id>
+    <name>Claude Code (ACP)</name>
+    <vendor>Claude ACP</vendor>
+    <description><![CDATA[
+        Chat with Claude Code inside WebStorm over the Agent Client Protocol (ACP).
+        Uses your existing Claude login (Pro/Max) via the claude-agent-acp adapter —
+        no API key needed. Edits go through the IDE's editor buffers, and tool
+        permissions are confirmed in the IDE.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="Claude Code" anchor="right" secondary="false"
+                    factoryClass="dev.claudeacp.ui.ClaudeToolWindowFactory"/>
+        <applicationConfigurable parentId="tools" id="dev.claudeacp.settings"
+                                 instance="dev.claudeacp.AcpConfigurable"
+                                 displayName="Claude Code (ACP)"/>
+    </extensions>
+
+    <actions>
+        <action id="ClaudeAcp.AskSelection" class="dev.claudeacp.AskAboutSelectionAction"
+                text="Ask Claude About Selection" icon="AllIcons.Actions.Lightning">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt K"/>
+        </action>
+    </actions>
+</idea-plugin>
