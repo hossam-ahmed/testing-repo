@@ -24,6 +24,8 @@ dependencies {
 kotlin { jvmToolchain(21) }
 
 intellijPlatform {
+    instrumentCode = false // no Swing .form files or @NotNull instrumentation needed
+
     pluginConfiguration {
         ideaVersion {
             sinceBuild = "251"
